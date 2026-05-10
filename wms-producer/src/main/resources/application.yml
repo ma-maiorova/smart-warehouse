@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: wms-producer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+warehouse:
+  kafka:
+    topic: warehouse-events
+  schema-registry:
+    url: ${SCHEMA_REGISTRY_URL:http://localhost:8083}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

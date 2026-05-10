@@ -1,0 +1,69 @@
+# ─── macOS system files ───────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
+
+# ─── IntelliJ IDEA ────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+# ─── Maven build artifacts ────────────────────────────────────────────────────
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ─── Java ────────────────────────────────────────────────────────────────────
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# ─── Docker volumes / local data ─────────────────────────────────────────────
+docker-volumes/
+cassandra-data/
+grafana-data/
+prometheus-data/
+
+# ─── Environment and secrets ──────────────────────────────────────────────────
+.env
+.env.*
+*.secret
+secrets/
+credentials.json
+application-local.yml
+application-local.yaml
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ─── OS temp files ────────────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.orig
+.claude/
+PROJECT.md
+DEPLOY.md

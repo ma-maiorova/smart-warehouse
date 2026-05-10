@@ -1,0 +1,20 @@
+groups:
+  - name: warehouse
+    rules:
+      - alert: HighConsumerLag
+        expr: consumer_lag > 100
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer lag is high on {{ $labels.topic }}/{{ $labels.partition }}"
+          description: "Consumer lag is {{ $value }} (threshold: 100)"
+
+      - alert: CassandraWriteErrors
+        expr: rate(cassandra_write_errors_total[5m]) > 0.1
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Cassandra write errors detected"
+          description: "Error rate: {{ $value }} errors/s"

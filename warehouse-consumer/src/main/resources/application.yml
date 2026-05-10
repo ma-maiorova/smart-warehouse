@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: warehouse-consumer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  cassandra:
+    contact-points: ${CASSANDRA_CONTACT_POINTS:localhost:9042}
+    local-datacenter: ${CASSANDRA_DATACENTER:datacenter1}
+    keyspace-name: warehouse
+    schema-action: none
+
+warehouse:
+  kafka:
+    topic: warehouse-events
+    dlq-topic: warehouse-events-dlq
+    consumer-group: warehouse-state-consumer
+  schema-registry:
+    url: ${SCHEMA_REGISTRY_URL:http://localhost:8083}
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  pattern:
+    console: "%d{ISO8601} [%X{correlation_id}] %-5level %logger{36} - %msg%n"
